@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pufer-humanoid"
+version = "0.1.0"
+description = "MuJoCo-first humanoid locomotion scaffold for standing and walking research."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "gymnasium>=1.2.3,<2.0.0",
+  "mujoco>=3.6.0,<3.7.0",
+  "numpy>=2.3.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+train = [
+  "stable-baselines3[extra]>=2.6.0,<3.0.0",
+  "torch>=2.6.0",
+  "tensorboard>=2.19.0",
+]
+dev = [
+  "pytest>=8.4.0,<9.0.0",
+]
+
+[project.scripts]
+pufer-view-stand = "pufer_humanoid.cli:view_stand"
+pufer-stand-regression = "pufer_humanoid.cli:run_standing_regression_cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pufer_humanoid"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/pufer_humanoid/g1" = "pufer_humanoid/g1"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -c \":*)",
+      "Bash(cp /tmp/mujoco_menagerie/unitree_g1/g1_with_hands.xml /Users/smile/pufer/src/pufer_humanoid/g1/)",
+      "Bash(cp /tmp/mujoco_menagerie/unitree_g1/assets/*.STL /Users/smile/pufer/src/pufer_humanoid/g1/assets/)",
+      "Bash(cp /tmp/mujoco_menagerie/unitree_g1/LICENSE /Users/smile/pufer/src/pufer_humanoid/g1/)",
+      "Read(//Users/smile/pufer/**)",
+      "Bash(source /Users/smile/pufer/.venv/bin/activate)",
+      "Bash(pip install:*)",
+      "Bash(python -m pip install \"setuptools<81\")"
+    ]
+  }
+}
